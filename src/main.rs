@@ -1,6 +1,8 @@
 use clap::Parser as _;
 use tracing_subscriber::EnvFilter;
 mod build;
+mod elf2nro;
+mod elf2nso;
 mod link;
 mod new;
 
@@ -15,6 +17,8 @@ fn main() {
     match args.subcommand {
         CargoNxSubcommand::New(args) => new::handle_subcommand(args),
         CargoNxSubcommand::Build(args) => build::handle_subcommand(args),
+        CargoNxSubcommand::Elf2nro(args) => elf2nro::handle_subcommand(args),
+        CargoNxSubcommand::Elf2nso(args) => elf2nso::handle_subcommand(args),
         CargoNxSubcommand::Link(args) => link::handle_subcommand(args),
     }
 }
@@ -38,6 +42,10 @@ enum CargoNxSubcommand {
     New(new::Args),
     #[command(about = "Build a Rust project for the Nintendo Switch")]
     Build(build::Args),
+    #[command(about = "Convert an ELF file to NRO format")]
+    Elf2nro(elf2nro::Args),
+    #[command(about = "Convert an ELF file to NSO format")]
+    Elf2nso(elf2nso::Args),
     #[command(about = "Send a file to the Nintendo Switch")]
     Link(link::Args),
 }
