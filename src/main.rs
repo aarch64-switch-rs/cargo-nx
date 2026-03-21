@@ -36,7 +36,7 @@ struct CargoNxArgs {
 enum CargoNxSubcommand {
     #[command(about = "Create a new Rust project for the Nintendo Switch")]
     New(new::Args),
-    #[command(about = "Build a Rust project for the Nintendo Switch")]
+    #[command(about = "Build a Rust project for the Nintendo Switch", alias = "b")]
     Build(build::Args),
     #[command(about = "Send a file to the Nintendo Switch")]
     Link(link::Args),
