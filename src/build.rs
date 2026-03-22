@@ -161,6 +161,9 @@ pub fn handle_subcommand(args: Args) {
                         println!("{:?}", msg);
                     }
                 }
+                Ok(Message::BuildFinished(BuildFinished { success, .. })) if !success => {
+                    panic!("Build failed")
+                }
                 Ok(_) => (),
                 Err(err) => {
                     panic!("{:?}", err);
